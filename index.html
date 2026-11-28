@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<!-- TEMPLATE ID: APNAHATIYA-V1-FLIPKART-NAVYMAP-2026 -->
 <html lang="hi">
 <head>
+  <!-- BUILD ID: AH-FK-V4-2026 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apna Hatiya – गाँव का बाजार, अब आपके द्वार! (शंभूगंज, बांका)</title>
   <meta name="description" content="शंभूगंज बाजार (10 km क्षेत्र) में राशन, ताजी सब्जी और दवाई की होम डिलीवरी। पहले ऑर्डर पर ₹100 की सीधी छूट पाएं!" />
   <link rel="icon" type="image/png" href="logo.png" />
 
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --fk-blue: #2874f0;
       --fk-yellow: #ffe500;
       --fk-orange: #fb641b;
-      --navy-map: #0f2964;
       --navy-footer: #14223b;
       --wa-green: #25d366;
       --app-bg: #f1f3f6;
-      --card-bg: #ffffff;
       --text-main: #1e293b;
       --text-sub: #475569;
     }
@@ -49,7 +47,7 @@
       padding-bottom: 95px;
     }
 
-    /* 1. Royal Blue Flipkart-Style App Header */
+    /* 1. Royal Blue Header */
     .app-header {
       background: var(--fk-blue);
       color: #ffffff;
@@ -76,7 +74,6 @@
 
     .menu-icon {
       font-size: 20px;
-      opacity: 0.95;
       cursor: pointer;
     }
 
@@ -91,6 +88,9 @@
       justify-content: center;
       flex-shrink: 0;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      font-weight: 900;
+      color: #fb641b;
+      font-size: 14px;
     }
 
     .app-logo img {
@@ -111,13 +111,6 @@
       font-weight: 600;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Language Toggle Pill */
     .lang-toggle {
       display: inline-flex;
       background: rgba(0, 0, 0, 0.25);
@@ -142,7 +135,6 @@
       color: #111827;
     }
 
-    /* Search Bar inside Blue Header */
     .search-bar {
       background: #ffffff;
       border-radius: 8px;
@@ -153,7 +145,6 @@
       color: #64748b;
       font-size: 13px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      cursor: pointer;
       text-decoration: none;
     }
 
@@ -220,7 +211,7 @@
       font-weight: 700;
     }
 
-    /* 4. Dark Navy Map-Grid Live Logistics Tracking Card */
+    /* 4. Dark Navy Map-Grid Live Logistics Card */
     .logistics-card {
       margin: 12px 10px;
       border-radius: 12px;
@@ -237,7 +228,6 @@
         linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
       background-size: 20px 20px;
-      position: relative;
       text-align: center;
     }
 
@@ -253,7 +243,6 @@
       align-items: center;
       justify-content: space-between;
       padding: 6px 12px;
-      position: relative;
     }
 
     .route-line-left {
@@ -376,7 +365,6 @@
       margin-bottom: 14px;
     }
 
-    /* Buttons */
     .btn {
       display: flex;
       flex-direction: column;
@@ -429,7 +417,391 @@
       margin-top: 8px;
     }
 
-    /* Support Card */
     .support-title {
       font-size: 14.5px;
       font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .email-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .email-link {
+      color: var(--fk-blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .app-footer {
+      background: var(--navy-footer);
+      color: #cbd5e1;
+      padding: 20px 16px 16px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .footer-addr {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .footer-nav {
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-nav button {
+      background: none;
+      border: none;
+      color: var(--fk-yellow);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .copyright-line {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Policy Modals */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 10px;
+      padding: 18px;
+      max-height: 80vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-top h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fk-blue);
+    }
+
+    .modal-x {
+      background: #f1f3f6;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="app-shell">
+    
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <span class="menu-icon" onclick="openModal('aboutModal')">☰</span>
+          <div class="app-logo">
+            <img src="logo.png" alt="AH" onerror="this.style.display='none'; this.parentNode.textContent='AH';" />
+          </div>
+          <div class="brand-info">
+            <h1>Apna Hatiya</h1>
+            <div class="sub" data-i18n="tagline">गाँव का बाजार, अब आपके द्वार!</div>
+          </div>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <a href="#customer-offer" class="search-bar">
+        <span>🔍</span>
+        <span data-i18n="searchPlaceholder">राशन, ताजी सब्जी या दवाई खोजें...</span>
+      </a>
+    </header>
+
+    <div class="yellow-location-bar">
+      <span data-i18n="locationText">📍 डिलीवरी स्थान: शंभूगंज बाजार (10 km क्षेत्र)</span>
+      <span class="active-pill" data-i18n="activeBadge">सक्रिय</span>
+    </div>
+
+    <nav class="cat-strip" aria-label="Categories">
+      <a href="#customer-offer" class="cat-box">
+        <div class="cat-circle bg-amber">🌾</div>
+        <span data-i18n="catRation">राशन</span>
+      </a>
+      <a href="#customer-offer" class="cat-box">
+        <div class="cat-circle bg-green">🥬</div>
+        <span data-i18n="catVeg">सब्जी</span>
+      </a>
+      <a href="#customer-offer" class="cat-box">
+        <div class="cat-circle bg-red">💊</div>
+        <span data-i18n="catMed">दवाई</span>
+      </a>
+      <a href="#customer-offer" class="cat-box">
+        <div class="cat-circle bg-teal">💵</div>
+        <span>COD</span>
+      </a>
+    </nav>
+
+    <section class="logistics-card" aria-label="Live Logistics Tracking">
+      <div class="map-canvas">
+        <div class="hub-label" data-i18n="hubTitle">शंभूगंज हब (सेंटर)</div>
+        <div class="route-visual">
+          <span class="node-small"></span>
+          <span class="route-line-left"></span>
+          <span class="node-hub"></span>
+          <span class="route-line-right"></span>
+          <span class="node-small"></span>
+        </div>
+        <div class="route-labels">
+          <span data-i18n="routeLeft">आसपास के गाँव</span>
+          <span data-i18n="routeRight">आपका घर</span>
+        </div>
+        <div class="covered-pill">
+          <span>🟢</span>
+          <span data-i18n="coveredText">10km कवर्ड</span>
+        </div>
+      </div>
+      <div class="logistics-footer">
+        <span data-i18n="logisticsLabel">📍 लोकल रीयल-टाइम लॉजिस्टिक्स ट्रैकिंग</span>
+        <span class="status-smooth" data-i18n="logisticsStatus">सुचारू रूप से चालू</span>
+      </div>
+    </section>
+
+    <section id="customer-offer" class="app-card">
+      <div class="deal-top-row">
+        <span class="deal-badge">BIG SAVINGS DEAL</span>
+        <span class="limited-text" data-i18n="limitedOffer">🔥 सीमित समय ऑफर</span>
+      </div>
+      <h2 data-i18n="custTitle">🎁 पहले ऑर्डर पर ₹100 की सीधी छूट!</h2>
+      <p data-i18n="custDesc">अपने गाँव में होम डिलीवरी शुरू करवाने के लिए नीचे बटन दबाकर 15 सेकंड का छोटा सर्वे भरें।</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScQdtS78iRMbJSJokK29cHdENQUT4jCamg6kpkcqNUOH_TJ7w/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-fk-orange">
+        <span data-i18n="custBtn">📝 ग्राहक सर्वे भरें (₹100 छूट पाएं)</span>
+        <small data-i18n="custBtnSub">सिर्फ 3 आसान सवाल • 15 सेकंड लगेंगे</small>
+      </a>
+      <span class="terms-mini" data-i18n="offerTerms">*न्यूनतम ₹499 के पहले ऑर्डर पर ₹100 कूपन मान्य।</span>
+    </section>
+
+    <section class="app-card">
+      <h2 data-i18n="shopTitle">🏪 दुकानदार और Wholesaler जुड़ें</h2>
+      <p data-i18n="shopDesc"><strong>₹0 रजिस्ट्रेशन फीस</strong> में अपने सामान की बिक्री शंभूगंज और आसपास के गांवों तक बढ़ाएं।</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3lkza9hFe06yj0wwIqxXMLDx-04TiJ_e4DWYv-44O6u2NJg/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-fk-blue">
+        <span data-i18n="shopBtn">🤝 पार्टनर रजिस्ट्रेशन करें</span>
+        <small data-i18n="shopBtnSub">किराना, सब्जी, मेडिकल और थोक विक्रेता जुड़ें</small>
+      </a>
+    </section>
+
+    <section class="app-card">
+      <div class="support-title" data-i18n="supportTitle">नए अपडेट और सहायता के लिए हमसे जुड़ें</div>
+      <a href="YOUR_WHATSAPP_CHANNEL_LINK" target="_blank" rel="noopener" class="btn btn-wa">
+        <span data-i18n="waBtn">📢 WhatsApp चैनल से जुड़ें</span>
+        <small data-i18n="waBtnSub">लॉन्च ऑफर और डिलीवरी अपडेट सबसे पहले पाएं</small>
+      </a>
+      <div class="email-row">
+        <span data-i18n="emailLabel">सहायता के लिए ईमेल करें:</span> <a href="mailto:contact@apnahatiya.in" class="email-link">✉️ contact@apnahatiya.in</a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-brand">Apna Hatiya (apnahatiya.in)</div>
+      <div class="footer-addr" data-i18n="footerAddr">📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211</div>
+      <div class="footer-nav">
+        <button type="button" onclick="openModal('aboutModal')" data-i18n="navAbout">हमारे बारे में (About)</button>
+        <span>|</span>
+        <button type="button" onclick="openModal('privacyModal')">Privacy Policy</button>
+        <span>|</span>
+        <button type="button" onclick="openModal('termsModal')">Terms & Conditions</button>
+      </div>
+      <div class="copyright-line" data-i18n="copyrightText">© 2026 Apna Hatiya. All Rights Reserved. • शंभूगंज, बांका</div>
+    </footer>
+
+  </div>
+
+  <div id="aboutModal" class="modal-bg" onclick="bgClose(event, 'aboutModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>हमारे बारे में (About Apna Hatiya)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('aboutModal')">✕</button>
+      </div>
+      <p><strong>Apna Hatiya</strong> शंभूगंज (बांका, बिहार) की एक स्थानीय ग्रामीण ई-कॉमर्स और होम डिलीवरी पहल है।</p>
+      <p>हमारा उद्देश्य शंभूगंज बाजार के 10 km के दायरे में रहने वाले परिवारों को घर बैठे उचित बाजार मूल्य पर किराना, ताजी सब्जियां और जरूरी दवाइयां उपलब्ध कराना है।</p>
+      <p><strong>संपर्क:</strong> contact@apnahatiya.in</p>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-bg" onclick="bgClose(event, 'privacyModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>गोपनीयता नीति (Privacy Policy)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('privacyModal')">✕</button>
+      </div>
+      <p><strong>1. डेटा संग्रह:</strong> ग्राहक सर्वे या पार्टनर फॉर्म के माध्यम से लिया गया नाम, मोबाइल नंबर और गाँव का नाम केवल डिलीवरी सेवा शुरू करने और ₹100 लॉन्च कूपन भेजने के लिए उपयोग किया जाता है।</p>
+      <p><strong>2. सुरक्षा:</strong> हम आपकी जानकारी किसी भी तीसरी पार्टी को नहीं बेचते हैं। डेटा हटाने के लिए <strong>contact@apnahatiya.in</strong> पर संपर्क करें।</p>
+    </div>
+  </div>
+
+  <div id="termsModal" class="modal-bg" onclick="bgClose(event, 'termsModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>नियम व शर्तें (Terms & Conditions)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('termsModal')">✕</button>
+      </div>
+      <p><strong>1. सेवा क्षेत्र:</strong> प्रारंभिक चरण में डिलीवरी शंभूगंज बाजार के 10 km क्षेत्र के अंतर्गत आने वाले गांवों में उपलब्ध होगी।</p>
+      <p><strong>2. ₹100 छूट ऑफर:</strong> न्यूनतम ₹499 के पहले ऑर्डर पर लागू।</p>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      hi: {
+        tagline: "गाँव का बाजार, अब आपके द्वार!",
+        searchPlaceholder: "राशन, ताजी सब्जी या दवाई खोजें...",
+        locationText: "📍 डिलीवरी स्थान: शंभूगंज बाजार (10 km क्षेत्र)",
+        activeBadge: "सक्रिय",
+        catRation: "राशन",
+        catVeg: "सब्जी",
+        catMed: "दवाई",
+        hubTitle: "शंभूगंज हब (सेंटर)",
+        routeLeft: "आसपास के गाँव",
+        routeRight: "आपका घर",
+        coveredText: "10km कवर्ड",
+        logisticsLabel: "📍 लोकल रीयल-टाइम लॉजिस्टिक्स ट्रैकिंग",
+        logisticsStatus: "सुचारू रूप से चालू",
+        limitedOffer: "🔥 सीमित समय ऑफर",
+        custTitle: "🎁 पहले ऑर्डर पर ₹100 की सीधी छूट!",
+        custDesc: "अपने गाँव में होम डिलीवरी शुरू करवाने के लिए नीचे बटन दबाकर 15 सेकंड का छोटा सर्वे भरें।",
+        custBtn: "📝 ग्राहक सर्वे भरें (₹100 छूट पाएं)",
+        custBtnSub: "सिर्फ 3 आसान सवाल • 15 सेकंड लगेंगे",
+        offerTerms: "*न्यूनतम ₹499 के पहले ऑर्डर पर ₹100 कूपन मान्य।",
+        shopTitle: "🏪 दुकानदार और Wholesaler जुड़ें",
+        shopDesc: "₹0 रजिस्ट्रेशन फीस में अपने सामान की बिक्री शंभूगंज और आसपास के गांवों तक बढ़ाएं।",
+        shopBtn: "🤝 पार्टनर रजिस्ट्रेशन करें",
+        shopBtnSub: "किराना, सब्जी, मेडिकल और थोक विक्रेता जुड़ें",
+        supportTitle: "नए अपडेट और सहायता के लिए हमसे जुड़ें",
+        waBtn: "📢 WhatsApp चैनल से जुड़ें",
+        waBtnSub: "लॉन्च ऑफर और डिलीवरी अपडेट सबसे पहले पाएं",
+        emailLabel: "सहायता के लिए ईमेल करें:",
+        footerAddr: "📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211",
+        navAbout: "हमारे बारे में (About)",
+        copyrightText: "© 2026 Apna Hatiya. All Rights Reserved. • शंभूगंज, बांका"
+      },
+      en: {
+        tagline: "Village Market, Now at Your Doorstep!",
+        searchPlaceholder: "Search ration, fresh vegetables or medicines...",
+        locationText: "📍 Delivery Area: Shambhuganj Bazar (10 km radius)",
+        activeBadge: "Active",
+        catRation: "Ration",
+        catVeg: "Vegetables",
+        catMed: "Medicine",
+        hubTitle: "Shambhuganj Hub (Center)",
+        routeLeft: "Nearby Villages",
+        routeRight: "Your Home",
+        coveredText: "10km Covered",
+        logisticsLabel: "📍 Local Real-Time Logistics Tracking",
+        logisticsStatus: "Running Smoothly",
+        limitedOffer: "🔥 Limited Time Offer",
+        custTitle: "🎁 Flat ₹100 OFF on Your First Order!",
+        custDesc: "Take a quick 15-second survey to bring doorstep delivery to your village.",
+        custBtn: "📝 Fill Customer Survey (Get ₹100 OFF)",
+        custBtnSub: "Just 3 simple questions • Takes 15 seconds",
+        offerTerms: "*Valid on your first order of ₹499 or above.",
+        shopTitle: "🏪 Shopkeepers & Wholesalers Join",
+        shopDesc: "Grow your sales across Shambhuganj and nearby villages at ₹0 registration fee.",
+        shopBtn: "🤝 Register as Partner",
+        shopBtnSub: "Grocery, vegetable, medical & wholesale stores welcome",
+        supportTitle: "Connect with us for updates & support",
+        waBtn: "📢 Join WhatsApp Channel",
+        waBtnSub: "Get launch offers & delivery updates first",
+        emailLabel: "For queries, email us:",
+        footerAddr: "📍 Main Market, Shambhuganj, Dist. Banka, Bihar - 813211",
+        navAbout: "About Us",
+        copyrightText: "© 2026 Apna Hatiya. All Rights Reserved. • Shambhuganj, Banka"
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById("btn-hi").classList.toggle("active", lang === "hi");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function bgClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+  </script>
+
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <div class="elfsight-app-c3b18a7b-6ee6-42f1-b41d-7b807aff8c01" data-elfsight-app-lazy></div>
+</body>
+</html>
