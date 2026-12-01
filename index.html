@@ -209,7 +209,7 @@
       font-weight: 700;
     }
 
-    /* 4. Dark Navy Map-Grid Live Logistics Card */
+    /* 4. Launch Hub and Network Expansion */
     .logistics-card {
       margin: 12px 10px;
       border-radius: 12px;
@@ -303,10 +303,37 @@
       margin-top: 8px;
     }
 
+    .expansion-info {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      text-align: left;
+    }
+
+    .expansion-info h2 {
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .expansion-info p {
+      color: #e2e8f0;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .expansion-info .expansion-note {
+      margin-top: 6px;
+      color: #bfdbfe;
+      font-size: 11px;
+    }
+
     .logistics-footer {
       background: rgba(9, 23, 58, 0.75);
       padding: 9px 14px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
@@ -322,45 +349,129 @@
     .app-card {
       background: #ffffff;
       margin: 12px 10px;
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 18px 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.08);
+      border: 1px solid #d7e6ff;
     }
 
     .deal-top-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
     }
 
     .deal-badge {
-      background: var(--fk-orange);
-      color: #ffffff;
+      background: #e8f0ff;
+      color: #1d4ed8;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
-      border-radius: 4px;
+      border-radius: 999px;
     }
 
     .limited-text {
       font-size: 12px;
       font-weight: 700;
-      color: #ea580c;
+      color: #475569;
     }
 
     .app-card h2 {
-      font-size: 19.5px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--text-main);
+      line-height: 1.45;
       margin-bottom: 6px;
     }
 
     .app-card p {
       font-size: 13.5px;
       color: var(--text-sub);
+      line-height: 1.65;
       margin-bottom: 14px;
+    }
+
+    .partner-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #d7e6ff;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.1);
+    }
+
+    .partner-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .partner-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--fk-blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .partner-promise {
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .partner-card h2 {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .partner-card h2 svg {
+      flex: 0 0 18px;
+      margin-top: 3px;
+      color: var(--fk-blue);
+    }
+
+    .partner-card p {
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .btn.partner-cta {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid #1d4ed8;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      box-shadow: none;
+    }
+
+    .partner-cta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .partner-cta-label svg {
+      flex: 0 0 16px;
+    }
+
+    .partner-cta-arrow {
+      flex: 0 0 18px;
     }
 
     .btn {
@@ -369,10 +480,12 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 16px;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
       text-decoration: none;
       text-align: center;
       transition: transform 0.12s ease;
@@ -382,6 +495,11 @@
       transform: scale(0.98);
     }
 
+    .btn:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 3px;
+    }
+
     .btn small {
       font-size: 11.5px;
       font-weight: 500;
@@ -389,22 +507,16 @@
       opacity: 0.95;
     }
 
-    .btn-fk-orange {
-      background: var(--fk-orange);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(251, 100, 27, 0.32);
+    .btn-secondary {
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: #b8d3ff;
     }
 
     .btn-fk-blue {
       background: var(--fk-blue);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(40, 116, 240, 0.25);
-    }
-
-    .btn-wa {
-      background: var(--wa-green);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
     }
 
     .terms-mini {
@@ -574,8 +686,8 @@
     </header>
 
     <div class="yellow-location-bar">
-      <span data-i18n="locationText">📍 डिलीवरी स्थान: शंभूगंज बाजार (10 km क्षेत्र)</span>
-      <span class="active-pill" data-i18n="activeBadge">सक्रिय</span>
+      <span data-i18n="locationText">📍 शुरुआत शंभूगंज से • अन्य क्षेत्रों से भी जुड़ें</span>
+      <span class="active-pill" data-i18n="activeBadge">जुड़ें</span>
     </div>
 
     <nav class="cat-strip" aria-label="Categories">
@@ -597,9 +709,9 @@
       </a>
     </nav>
 
-    <section class="logistics-card" aria-label="Live Logistics Tracking">
+    <section class="logistics-card" aria-label="Launch hub and network expansion">
       <div class="map-canvas">
-        <div class="hub-label" data-i18n="hubTitle">शंभूगंज हब (सेंटर)</div>
+        <div class="hub-label" data-i18n="hubTitle">शुरुआत: शंभूगंज हब</div>
         <div class="route-visual">
           <span class="node-small"></span>
           <span class="route-line-left"></span>
@@ -613,13 +725,43 @@
         </div>
         <div class="covered-pill">
           <span>🟢</span>
-          <span data-i18n="coveredText">10km कवर्ड</span>
+          <span data-i18n="coveredText">प्रारंभिक सेवा क्षेत्र: 10 km</span>
+        </div>
+        <div class="expansion-info">
+          <h2 data-i18n="expansionTitle">सिर्फ शंभूगंज तक सीमित नहीं!</h2>
+          <p data-i18n="expansionAreas">असरगंज, तारापुर, अमरपुर, सुल्तानगंज, खेसर, बांका और अन्य क्षेत्रों से भी पार्टनर रजिस्ट्रेशन और ग्राहक सर्वे का स्वागत है।</p>
+          <p class="expansion-note" data-i18n="expansionNote">सेवा की शुरुआत शंभूगंज से होगी। अन्य क्षेत्रों में उपलब्धता स्थानीय मांग और पार्टनर नेटवर्क के अनुसार चरणबद्ध होगी।</p>
         </div>
       </div>
       <div class="logistics-footer">
-        <span data-i18n="logisticsLabel">📍 लोकल रीयल-टाइम लॉजिस्टिक्स ट्रैकिंग</span>
-        <span class="status-smooth" data-i18n="logisticsStatus">सुचारू रूप से चालू</span>
+        <span data-i18n="logisticsLabel">📍 स्थानीय आपूर्ति नेटवर्क</span>
+        <span class="status-smooth" data-i18n="logisticsStatus">रजिस्ट्रेशन खुले हैं</span>
       </div>
+    </section>
+
+    <section class="app-card partner-card">
+      <div class="partner-top-row">
+        <span class="partner-badge" data-i18n="partnerBadge">सीमित पार्टनरशिप</span>
+        <span class="partner-promise" data-i18n="partnerPromise">⭐ पक्का मुनाफा</span>
+      </div>
+      <h2>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 9.5 4.5 4h15L21 9.5v2a2.5 2.5 0 0 1-1.5 2.29V20h-5v-5h-5v5h-5v-6.21A2.5 2.5 0 0 1 3 11.5v-2Zm2.56-3.5-.82 3H8V6H5.56ZM10 6v3h4V6h-4Zm6 0v3h3.26l-.82-3H16Zm-9 7.72V18h2v-5h9v5h0v-4.22A2.5 2.5 0 0 1 16 11.5V11h-8v.5a2.5 2.5 0 0 1-1 2.22Z"/>
+        </svg>
+        <span data-i18n="shopTitle">Apna Hatiya 'होलसेल पार्टनर' बनें</span>
+      </h2>
+      <p data-i18n="shopDesc">अपनी मौजूदा दुकान या गोदाम को 'मिनी-वेयरहाउस' बनाएं। गाँव के ऑर्डर्स सप्लाई करें और हर महीने अतिरिक्त कमाई करें।</p>
+      <a href="PartnerRegistration.html" class="btn partner-cta">
+        <span class="partner-cta-label">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 12.2a8.15 8.15 0 0 1-5.7-2.32C6.33 13.94 9.33 13 12 13s5.67.94 5.7 2.88A8.15 8.15 0 0 1 12 18.2Z"/>
+          </svg>
+          <span data-i18n="shopBtn">पार्टनर बनने के लिए आवेदन करें (सीमित सीटें)</span>
+        </span>
+        <svg class="partner-cta-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
     </section>
 
     <section id="customer-offer" class="app-card">
@@ -628,26 +770,17 @@
         <span class="limited-text" data-i18n="limitedOffer">🔥 सीमित समय ऑफर</span>
       </div>
       <h2 data-i18n="custTitle">🎁 पहले ऑर्डर पर ₹100 की सीधी छूट!</h2>
-      <p data-i18n="custDesc">अपने गाँव में होम डिलीवरी शुरू करवाने के लिए नीचे बटन दबाकर 15 सेकंड का छोटा सर्वे भरें।</p>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLScQdtS78iRMbJSJokK29cHdENQUT4jCamg6kpkcqNUOH_TJ7w/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-fk-orange">
+      <p data-i18n="custDesc">अपने गाँव में होम डिलीवरी शुरू करवाने के लिए अपनी जरूरतों का छोटा सर्वे भरें।</p>
+      <a href="CustomerSurvey.html" class="btn btn-secondary">
         <span data-i18n="custBtn">📝 ग्राहक सर्वे भरें (₹100 छूट पाएं)</span>
-        <small data-i18n="custBtnSub">सिर्फ 3 आसान सवाल • 15 सेकंड लगेंगे</small>
+        <small data-i18n="custBtnSub">नाम, मोबाइल, गाँव और अपनी जरूरत बताएं</small>
       </a>
       <span class="terms-mini" data-i18n="offerTerms">*न्यूनतम ₹499 के पहले ऑर्डर पर ₹100 कूपन मान्य।</span>
     </section>
 
     <section class="app-card">
-      <h2 data-i18n="shopTitle">🏪 दुकानदार और Wholesaler जुड़ें</h2>
-      <p data-i18n="shopDesc"><strong>₹0 रजिस्ट्रेशन फीस</strong> में अपने सामान की बिक्री शंभूगंज और आसपास के गांवों तक बढ़ाएं।</p>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3lkza9hFe06yj0wwIqxXMLDx-04TiJ_e4DWYv-44O6u2NJg/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-fk-blue">
-        <span data-i18n="shopBtn">🤝 पार्टनर रजिस्ट्रेशन करें</span>
-        <small data-i18n="shopBtnSub">किराना, सब्जी, मेडिकल और थोक विक्रेता जुड़ें</small>
-      </a>
-    </section>
-
-    <section class="app-card">
       <div class="support-title" data-i18n="supportTitle">नए अपडेट और सहायता के लिए हमसे जुड़ें</div>
-      <a href="https://whatsapp.com/channel/0029VbDhNdcJ3juqMqhpbX3p" target="_blank" rel="noopener" class="btn btn-wa">
+      <a href="https://whatsapp.com/channel/0029VbDhNdcJ3juqMqhpbX3p" target="_blank" rel="noopener" class="btn btn-secondary">
         <span data-i18n="waBtn">📢 WhatsApp चैनल से जुड़ें</span>
         <small data-i18n="waBtnSub">लॉन्च ऑफर और डिलीवरी अपडेट सबसे पहले पाएं</small>
       </a>
@@ -689,7 +822,7 @@
         <h3>गोपनीयता नीति (Privacy Policy)</h3>
         <button type="button" class="modal-x" onclick="closeModal('privacyModal')">✕</button>
       </div>
-      <p><strong>1. डेटा संग्रह:</strong> ग्राहक सर्वे या पार्टनर फॉर्म के माध्यम से लिया गया नाम, मोबाइल नंबर और गाँव का नाम केवल डिलीवरी सेवा शुरू करने और ₹100 लॉन्च कूपन भेजने के लिए उपयोग किया जाता है।</p>
+      <p><strong>1. डेटा संग्रह:</strong> ग्राहक सर्वे का नाम, मोबाइल, क्षेत्र और जरूरतों का विवरण सेवा की योजना और संपर्क के लिए उपयोग होता है। पार्टनर आवेदन का विवरण आवेदन की समीक्षा और संपर्क के लिए उपयोग होता है। दोनों की PDF प्रतियां Google Drive में संग्रहीत होती हैं।</p>
       <p><strong>2. सुरक्षा:</strong> हम आपकी जानकारी किसी भी तीसरी पार्टी को नहीं बेचते हैं। डेटा हटाने के लिए <strong>contact@apnahatiya.in</strong> पर संपर्क करें।</p>
     </div>
   </div>
@@ -710,27 +843,31 @@
       hi: {
         tagline: "गाँव का बाजार, अब आपके द्वार!",
         searchPlaceholder: "राशन, ताजी सब्जी या दवाई खोजें...",
-        locationText: "📍 डिलीवरी स्थान: शंभूगंज बाजार (10 km क्षेत्र)",
-        activeBadge: "सक्रिय",
+        locationText: "📍 शुरुआत शंभूगंज से • अन्य क्षेत्रों से भी जुड़ें",
+        activeBadge: "जुड़ें",
         catRation: "राशन",
         catVeg: "सब्जी",
         catMed: "दवाई",
-        hubTitle: "शंभूगंज हब (सेंटर)",
+        hubTitle: "शुरुआत: शंभूगंज हब",
         routeLeft: "आसपास के गाँव",
         routeRight: "आपका घर",
-        coveredText: "10km कवर्ड",
-        logisticsLabel: "📍 लोकल रीयल-टाइम लॉजिस्टिक्स ट्रैकिंग",
-        logisticsStatus: "सुचारू रूप से चालू",
+        coveredText: "प्रारंभिक सेवा क्षेत्र: 10 km",
+        expansionTitle: "सिर्फ शंभूगंज तक सीमित नहीं!",
+        expansionAreas: "असरगंज, तारापुर, अमरपुर, सुल्तानगंज, खेसर, बांका और अन्य क्षेत्रों से भी पार्टनर रजिस्ट्रेशन और ग्राहक सर्वे का स्वागत है।",
+        expansionNote: "सेवा की शुरुआत शंभूगंज से होगी। अन्य क्षेत्रों में उपलब्धता स्थानीय मांग और पार्टनर नेटवर्क के अनुसार चरणबद्ध होगी।",
+        logisticsLabel: "📍 स्थानीय आपूर्ति नेटवर्क",
+        logisticsStatus: "रजिस्ट्रेशन खुले हैं",
         limitedOffer: "🔥 सीमित समय ऑफर",
+        partnerBadge: "सीमित पार्टनरशिप",
+        partnerPromise: "⭐ पक्का मुनाफा",
         custTitle: "🎁 पहले ऑर्डर पर ₹100 की सीधी छूट!",
-        custDesc: "अपने गाँव में होम डिलीवरी शुरू करवाने के लिए नीचे बटन दबाकर 15 सेकंड का छोटा सर्वे भरें।",
+        custDesc: "अपने गाँव में होम डिलीवरी शुरू करवाने के लिए अपनी जरूरतों का छोटा सर्वे भरें।",
         custBtn: "📝 ग्राहक सर्वे भरें (₹100 छूट पाएं)",
-        custBtnSub: "सिर्फ 3 आसान सवाल • 15 सेकंड लगेंगे",
+        custBtnSub: "नाम, मोबाइल, गाँव और अपनी जरूरत बताएं",
         offerTerms: "*न्यूनतम ₹499 के पहले ऑर्डर पर ₹100 कूपन मान्य।",
-        shopTitle: "🏪 दुकानदार और Wholesaler जुड़ें",
-        shopDesc: "₹0 रजिस्ट्रेशन फीस में अपने सामान की बिक्री शंभूगंज और आसपास के गांवों तक बढ़ाएं।",
-        shopBtn: "🤝 पार्टनर रजिस्ट्रेशन करें",
-        shopBtnSub: "किराना, सब्जी, मेडिकल और थोक विक्रेता जुड़ें",
+        shopTitle: "Apna Hatiya 'होलसेल पार्टनर' बनें",
+        shopDesc: "अपनी मौजूदा दुकान या गोदाम को 'मिनी-वेयरहाउस' बनाएं। गाँव के ऑर्डर्स सप्लाई करें और हर महीने अतिरिक्त कमाई करें।",
+        shopBtn: "पार्टनर बनने के लिए आवेदन करें (सीमित सीटें)",
         supportTitle: "नए अपडेट और सहायता के लिए हमसे जुड़ें",
         waBtn: "📢 WhatsApp चैनल से जुड़ें",
         waBtnSub: "लॉन्च ऑफर और डिलीवरी अपडेट सबसे पहले पाएं",
@@ -742,27 +879,31 @@
       en: {
         tagline: "Village Market, Now at Your Doorstep!",
         searchPlaceholder: "Search ration, fresh vegetables or medicines...",
-        locationText: "📍 Delivery Area: Shambhuganj Bazar (10 km radius)",
-        activeBadge: "Active",
+        locationText: "📍 Starting in Shambhuganj • Other areas welcome",
+        activeBadge: "Join",
         catRation: "Ration",
         catVeg: "Vegetables",
         catMed: "Medicine",
-        hubTitle: "Shambhuganj Hub (Center)",
+        hubTitle: "Starting with Shambhuganj Hub",
         routeLeft: "Nearby Villages",
         routeRight: "Your Home",
-        coveredText: "10km Covered",
-        logisticsLabel: "📍 Local Real-Time Logistics Tracking",
-        logisticsStatus: "Running Smoothly",
+        coveredText: "Initial service area: 10 km",
+        expansionTitle: "Not limited to Shambhuganj!",
+        expansionAreas: "Partner registrations and customer surveys are welcome from Asarganj, Tarapur, Amarpur, Sultanganj, Khesar, Banka and other areas.",
+        expansionNote: "Service will start in Shambhuganj. Availability in other areas will expand in phases based on local demand and the partner network.",
+        logisticsLabel: "📍 Local supply network",
+        logisticsStatus: "Registrations open",
         limitedOffer: "🔥 Limited Time Offer",
+        partnerBadge: "Limited Partnership",
+        partnerPromise: "⭐ Reliable Earnings",
         custTitle: "🎁 Flat ₹100 OFF on Your First Order!",
-        custDesc: "Take a quick 15-second survey to bring doorstep delivery to your village.",
+        custDesc: "Tell us what you need to bring doorstep delivery to your village.",
         custBtn: "📝 Fill Customer Survey (Get ₹100 OFF)",
-        custBtnSub: "Just 3 simple questions • Takes 15 seconds",
+        custBtnSub: "Share your name, mobile, village and product needs",
         offerTerms: "*Valid on your first order of ₹499 or above.",
-        shopTitle: "🏪 Shopkeepers & Wholesalers Join",
-        shopDesc: "Grow your sales across Shambhuganj and nearby villages at ₹0 registration fee.",
-        shopBtn: "🤝 Register as Partner",
-        shopBtnSub: "Grocery, vegetable, medical & wholesale stores welcome",
+        shopTitle: "Become an Apna Hatiya Wholesale Partner",
+        shopDesc: "Turn your existing shop or warehouse into a mini-warehouse. Supply village orders and earn extra income every month.",
+        shopBtn: "Apply to become a partner (limited spots)",
         supportTitle: "Connect with us for updates & support",
         waBtn: "📢 Join WhatsApp Channel",
         waBtnSub: "Get launch offers & delivery updates first",

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apna Hatiya के आपूर्ति नेटवर्क से जुड़ने के लिए पार्टनर रजिस्ट्रेशन करें।" />
+  <title>नया पार्टनर रजिस्ट्रेशन | Apna Hatiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fk-blue: #2874f0;
+      --navy-footer: #14223b;
+      --app-bg: #f1f3f6;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background: #dce1e7;
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--app-bg);
+      min-height: 100vh;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      padding-bottom: 32px;
+    }
+
+    .app-header {
+      background: var(--fk-blue);
+      color: #ffffff;
+      padding: 12px 14px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-top,
+    .brand-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-top {
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-icon {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .app-logo {
+      width: 44px;
+      height: 44px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 44px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .app-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-info h1 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-info .sub {
+      color: #ffe500;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      padding: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .lang-btn {
+      padding: 3px 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #ffe500;
+      color: #111827;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 13px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .form-subheader {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 14px 12px;
+    }
+
+    .back-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #dbe3ee;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 23px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .form-title {
+      min-width: 0;
+    }
+
+    .form-title h2 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .form-title p {
+      color: var(--text-sub);
+      font-size: 12px;
+    }
+
+    .step-badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .registration-card {
+      margin: 0 10px;
+      padding: 18px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-intro {
+      margin-bottom: 16px;
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      outline: none;
+      background: #f1f3f5;
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--fk-blue);
+      box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.14);
+    }
+
+    .declaration-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 4px 0 16px;
+    }
+
+    .declaration-field input {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      margin-top: 2px;
+      accent-color: var(--fk-blue);
+    }
+
+    .declaration-field label {
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .submit-button {
+      display: flex;
+      width: 100%;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #1877f2;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .submit-button:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .submit-button:disabled {
+      cursor: wait;
+      opacity: 0.72;
+    }
+
+    .submit-button svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .submit-button.is-loading .submit-icon {
+      display: none;
+    }
+
+    .submit-button.is-loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .form-message.visible {
+      display: block;
+    }
+
+    .form-message.success {
+      background: #ecfdf5;
+      color: #166534;
+    }
+
+    .form-message.error {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .receipt-link {
+      display: inline-block;
+      margin-top: 5px;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .app-footer {
+      margin-top: 20px;
+      padding: 20px 16px 16px;
+      background: var(--navy-footer);
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .footer-addr {
+      margin-top: 4px;
+      color: #94a3b8;
+      font-size: 11.5px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .footer-nav button {
+      border: 0;
+      background: none;
+      color: #ffe500;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .copyright-line {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 18px;
+      border-radius: 10px;
+      background: #ffffff;
+      text-align: left;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-top h3 {
+      color: var(--fk-blue);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-x {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f3f6;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-card p {
+      margin-bottom: 10px;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    @media (max-width: 360px) {
+      .form-subheader {
+        grid-template-columns: 36px minmax(0, 1fr);
+      }
+
+      .back-button {
+        width: 36px;
+        height: 36px;
+      }
+
+      .step-badge {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <span class="menu-icon" onclick="openModal('aboutModal')">☰</span>
+          <div class="app-logo">
+            <img src="app-logo.png" alt="Apna Hatiya Logo" />
+          </div>
+          <div class="brand-info">
+            <h1>Apna Hatiya</h1>
+            <div class="sub" data-i18n="tagline">गाँव का बाजार, अब आपके द्वार!</div>
+          </div>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <a href="index.html#customer-offer" class="search-bar">
+        <span>🔍</span>
+        <span data-i18n="searchPlaceholder">राशन, ताजी सब्जी या दवाई खोजें...</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="form-subheader" aria-labelledby="registration-title">
+        <button type="button" class="back-button" aria-label="पिछले पृष्ठ पर जाएँ" data-i18n-aria-label="backAriaLabel" onclick="goBack()">←</button>
+        <div class="form-title">
+          <h2 id="registration-title" data-i18n="pageTitle">नया पार्टनर रजिस्ट्रेशन</h2>
+          <p data-i18n="pageSubtitle">Apna Hatiya आपूर्ति नेटवर्क</p>
+        </div>
+        <span class="step-badge" data-i18n="stepBadge">स्टेप 1/1</span>
+      </section>
+
+      <section class="registration-card">
+        <p class="form-intro" data-i18n="formIntro">अपना विवरण भरें। हमारी टीम जल्द ही आपसे संपर्क करेगी।</p>
+        <form id="partner-registration-form">
+          <div class="form-field">
+            <label for="partner-name" data-i18n="nameLabel">दुकानदार / संचालक का नाम</label>
+            <input id="partner-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="अपना पूरा नाम दर्ज करें" data-i18n-placeholder="namePlaceholder" required />
+          </div>
+
+          <div class="form-field">
+            <label for="partner-mobile" data-i18n="mobileLabel">व्हाट्सएप मोबाइल नंबर</label>
+            <input id="partner-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10 अंकों का नंबर दर्ज करें" data-i18n-placeholder="mobilePlaceholder" required />
+          </div>
+
+          <div class="form-field">
+            <label for="business-type" data-i18n="businessLabel">दुकान या गोदाम का प्रकार</label>
+            <select id="business-type" name="businessType" required>
+              <option value="grocery" data-i18n="businessGrocery">किराना / राशन दुकान</option>
+              <option value="produce" data-i18n="businessProduce">सब्जी / फल दुकान</option>
+              <option value="medical" data-i18n="businessMedical">मेडिकल स्टोर</option>
+              <option value="wholesale" data-i18n="businessWholesale">थोक विक्रेता</option>
+              <option value="warehouse" data-i18n="businessWarehouse">गोदाम / मिनी-वेयरहाउस</option>
+              <option value="other" data-i18n="businessOther">अन्य</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="operation-area" data-i18n="areaLabel">संचालन का मुख्य क्षेत्र / ब्लॉक</label>
+            <select id="operation-area" name="area" required>
+              <option value="shambhuganj-market" data-i18n="areaMarket">शंभूगंज बाजार</option>
+              <option value="asarganj" data-i18n="areaAsarganj">असरगंज</option>
+              <option value="tarapur" data-i18n="areaTarapur">तारापुर</option>
+              <option value="amarpur" data-i18n="areaAmarpur">अमरपुर</option>
+              <option value="sultanganj" data-i18n="areaSultanganj">सुल्तानगंज</option>
+              <option value="khesar" data-i18n="areaKhesar">खेसर</option>
+              <option value="banka" data-i18n="areaBanka">बांका</option>
+            </select>
+          </div>
+
+          <div class="declaration-field">
+            <input id="declaration" name="declaration" type="checkbox" required />
+            <label for="declaration" data-i18n="declarationLabel">मैं प्रमाणित करता हूँ कि मेरे पास वैध व्यावसायिक स्थान / गोदाम उपलब्ध है और विवरण सही है।</label>
+          </div>
+
+          <button id="submit-button" class="submit-button" type="submit">
+            <svg class="submit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-i18n="submitButton">आवेदन पत्र सबमिट करें</span>
+          </button>
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-brand">Apna Hatiya (apnahatiya.in)</div>
+      <div class="footer-addr" data-i18n="footerAddr">📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211</div>
+      <div class="footer-nav">
+        <button type="button" onclick="openModal('aboutModal')" data-i18n="navAbout">हमारे बारे में (About)</button>
+        <span>|</span>
+        <button type="button" onclick="openModal('privacyModal')">Privacy Policy</button>
+        <span>|</span>
+        <button type="button" onclick="openModal('termsModal')">Terms &amp; Conditions</button>
+      </div>
+      <div class="copyright-line" data-i18n="copyrightText">© 2026 Apna Hatiya. All Rights Reserved. • शंभूगंज, बांका</div>
+    </footer>
+  </div>
+
+  <div id="aboutModal" class="modal-bg" onclick="bgClose(event, 'aboutModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>हमारे बारे में (About Apna Hatiya)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('aboutModal')">✕</button>
+      </div>
+      <p><strong>Apna Hatiya</strong> शंभूगंज (बांका, बिहार) की एक स्थानीय ग्रामीण ई-कॉमर्स और होम डिलीवरी पहल है।</p>
+      <p>हमारा उद्देश्य शंभूगंज बाजार के 10 km के दायरे में रहने वाले परिवारों को घर बैठे उचित बाजार मूल्य पर किराना, ताजी सब्जियां और जरूरी दवाइयां उपलब्ध कराना है।</p>
+      <p><strong>संपर्क:</strong> contact@apnahatiya.in</p>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-bg" onclick="bgClose(event, 'privacyModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>गोपनीयता नीति (Privacy Policy)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('privacyModal')">✕</button>
+      </div>
+      <p><strong>1. डेटा संग्रह:</strong> ग्राहक सर्वे का नाम, मोबाइल, क्षेत्र और जरूरतों का विवरण सेवा की योजना और संपर्क के लिए उपयोग होता है। पार्टनर आवेदन का विवरण आवेदन की समीक्षा और संपर्क के लिए उपयोग होता है। दोनों की PDF प्रतियां Google Drive में संग्रहीत होती हैं।</p>
+      <p><strong>2. सुरक्षा:</strong> हम आपकी जानकारी किसी भी तीसरी पार्टी को नहीं बेचते हैं। डेटा हटाने के लिए <strong>contact@apnahatiya.in</strong> पर संपर्क करें।</p>
+    </div>
+  </div>
+
+  <div id="termsModal" class="modal-bg" onclick="bgClose(event, 'termsModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>नियम व शर्तें (Terms &amp; Conditions)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('termsModal')">✕</button>
+      </div>
+      <p><strong>1. सेवा क्षेत्र:</strong> प्रारंभिक चरण में डिलीवरी शंभूगंज बाजार के 10 km क्षेत्र के अंतर्गत आने वाले गांवों में उपलब्ध होगी।</p>
+      <p><strong>2. ₹100 छूट ऑफर:</strong> न्यूनतम ₹499 के पहले ऑर्डर पर लागू।</p>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxR73pybHiteF9ZkjcMWbXubpnotwtEs1FCRnb6ztvRdnhm1s7C64Db7aAkaC1FG5VViA/exec";
+    const formTranslations = {
+      hi: {
+        tagline: "गाँव का बाजार, अब आपके द्वार!",
+        searchPlaceholder: "राशन, ताजी सब्जी या दवाई खोजें...",
+        pageTitle: "नया पार्टनर रजिस्ट्रेशन",
+        pageSubtitle: "Apna Hatiya आपूर्ति नेटवर्क",
+        stepBadge: "स्टेप 1/1",
+        backAriaLabel: "पिछले पृष्ठ पर जाएँ",
+        formIntro: "अपना विवरण भरें। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+        nameLabel: "दुकानदार / संचालक का नाम",
+        namePlaceholder: "अपना पूरा नाम दर्ज करें",
+        mobileLabel: "व्हाट्सएप मोबाइल नंबर",
+        mobilePlaceholder: "10 अंकों का नंबर दर्ज करें",
+        businessLabel: "दुकान या गोदाम का प्रकार",
+        businessGrocery: "किराना / राशन दुकान",
+        businessProduce: "सब्जी / फल दुकान",
+        businessMedical: "मेडिकल स्टोर",
+        businessWholesale: "थोक विक्रेता",
+        businessWarehouse: "गोदाम / मिनी-वेयरहाउस",
+        businessOther: "अन्य",
+        areaLabel: "संचालन का मुख्य क्षेत्र / ब्लॉक",
+        areaMarket: "शंभूगंज बाजार",
+        areaAsarganj: "असरगंज",
+        areaTarapur: "तारापुर",
+        areaAmarpur: "अमरपुर",
+        areaSultanganj: "सुल्तानगंज",
+        areaKhesar: "खेसर",
+        areaBanka: "बांका",
+        declarationLabel: "मैं प्रमाणित करता हूँ कि मेरे पास वैध व्यावसायिक स्थान / गोदाम उपलब्ध है और विवरण सही है।",
+        submitButton: "आवेदन पत्र सबमिट करें",
+        loadingButton: "सबमिट हो रहा है...",
+        footerAddr: "📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211",
+        navAbout: "हमारे बारे में (About)",
+        copyrightText: "© 2026 Apna Hatiya. All Rights Reserved. • शंभूगंज, बांका",
+        successMessage: "आपका आवेदन सफलतापूर्वक जमा हो गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+        errorMessage: "आवेदन जमा नहीं हो सका। कृपया अपना इंटरनेट कनेक्शन जाँचकर फिर से प्रयास करें।"
+      },
+      en: {
+        tagline: "Village Market, Now at Your Doorstep!",
+        searchPlaceholder: "Search ration, fresh vegetables or medicines...",
+        pageTitle: "New Partner Registration",
+        pageSubtitle: "Apna Hatiya Supply Network",
+        stepBadge: "Step 1/1",
+        backAriaLabel: "Go to previous page",
+        formIntro: "Share your details. Our team will contact you soon.",
+        nameLabel: "Shopkeeper / Operator Name",
+        namePlaceholder: "Enter your full name",
+        mobileLabel: "WhatsApp Mobile Number",
+        mobilePlaceholder: "Enter your 10-digit number",
+        businessLabel: "Shop or Warehouse Type",
+        businessGrocery: "Grocery / Ration Shop",
+        businessProduce: "Vegetable / Fruit Shop",
+        businessMedical: "Medical Store",
+        businessWholesale: "Wholesaler",
+        businessWarehouse: "Warehouse / Mini-warehouse",
+        businessOther: "Other",
+        areaLabel: "Main Area / Block of Operation",
+        areaMarket: "Shambhuganj Bazar",
+        areaAsarganj: "Asarganj",
+        areaTarapur: "Tarapur",
+        areaAmarpur: "Amarpur",
+        areaSultanganj: "Sultanganj",
+        areaKhesar: "Khesar",
+        areaBanka: "Banka",
+        declarationLabel: "I confirm that I have a valid business premises / warehouse and that the information is correct.",
+        submitButton: "Submit Application",
+        loadingButton: "Submitting...",
+        footerAddr: "📍 Main Market, Shambhuganj, Dist. Banka, Bihar - 813211",
+        navAbout: "About Us",
+        copyrightText: "© 2026 Apna Hatiya. All Rights Reserved. • Shambhuganj, Banka",
+        successMessage: "Your application was submitted successfully. Our team will contact you soon.",
+        errorMessage: "Your application could not be submitted. Check your internet connection and try again."
+      }
+    };
+
+    let currentLang = "hi";
+    let activeFeedback = null;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-hi").classList.toggle("active", lang === "hi");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.getAttribute("data-i18n");
+        if (formTranslations[lang][key]) {
+          element.textContent = formTranslations[lang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.getAttribute("data-i18n-placeholder");
+        if (formTranslations[lang][key]) {
+          element.setAttribute("placeholder", formTranslations[lang][key]);
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        const key = element.getAttribute("data-i18n-aria-label");
+        if (formTranslations[lang][key]) {
+          element.setAttribute("aria-label", formTranslations[lang][key]);
+        }
+      });
+
+      const submitLabel = document.querySelector("#submit-button [data-i18n='submitButton']");
+      if (document.getElementById("submit-button").disabled) {
+        submitLabel.textContent = formTranslations[lang].loadingButton;
+      }
+
+      if (activeFeedback) {
+        showMessage(activeFeedback.type, activeFeedback.receiptUrl);
+      }
+    }
+
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function bgClose(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function showMessage(type, receiptUrl) {
+      const container = document.getElementById("form-message");
+      container.className = "form-message visible " + type;
+      const messageKey = type === "success" ? "successMessage" : "errorMessage";
+      container.textContent = formTranslations[currentLang][messageKey];
+
+      if (receiptUrl) {
+        const receiptLink = document.createElement("a");
+        receiptLink.className = "receipt-link";
+        receiptLink.href = receiptUrl;
+        receiptLink.target = "_blank";
+        receiptLink.rel = "noopener";
+        receiptLink.textContent = currentLang === "hi" ? "रसीद देखें" : "View receipt";
+        container.appendChild(document.createElement("br"));
+        container.appendChild(receiptLink);
+      }
+
+      activeFeedback = { type: type, receiptUrl: receiptUrl || "" };
+    }
+
+    document.getElementById("partner-registration-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const submitButton = document.getElementById("submit-button");
+      const submitLabel = submitButton.querySelector("[data-i18n='submitButton']");
+      const messageContainer = document.getElementById("form-message");
+      const payload = {
+        name: document.getElementById("partner-name").value.trim(),
+        mobile: document.getElementById("partner-mobile").value.trim(),
+        businessType: document.getElementById("business-type").value,
+        area: document.getElementById("operation-area").value,
+        declaration: document.getElementById("declaration").checked
+      };
+
+      messageContainer.className = "form-message";
+      messageContainer.textContent = "";
+      activeFeedback = null;
+      submitButton.disabled = true;
+      submitButton.classList.add("is-loading");
+      submitButton.setAttribute("aria-busy", "true");
+      submitLabel.textContent = formTranslations[currentLang].loadingButton;
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("The registration service returned an error.");
+        }
+
+        const result = await response.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "The registration service could not save the application.");
+        }
+
+        let receiptUrl = "";
+        if (typeof result.fileUrl === "string") {
+          const parsedUrl = new URL(result.fileUrl);
+          if (parsedUrl.protocol === "https:" && parsedUrl.hostname === "drive.google.com") {
+            receiptUrl = parsedUrl.href;
+          }
+        }
+
+        form.reset();
+        showMessage("success", receiptUrl);
+      } catch (error) {
+        console.error("Partner registration submission failed:", error);
+        showMessage("error");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.classList.remove("is-loading");
+        submitButton.removeAttribute("aria-busy");
+        submitLabel.textContent = formTranslations[currentLang].submitButton;
+      }
+    });
+  </script>
+</body>
+</html>
