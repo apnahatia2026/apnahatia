@@ -50,6 +50,7 @@ change does not update GitHub Pages or an Apps Script deployment automatically.
 | [backend/google-apps-script](../backend/google-apps-script) | Backend source deployed through Apps Script | No |
 | [tests/unit](../tests/unit), [tests/integration](../tests/integration) | Local unit, integration and optional live tests | No |
 | [scripts/run-tests.js](../scripts/run-tests.js), [package.json](../package.json) | Node.js test runner and commands | No |
+| [.github/workflows](../.github/workflows) | CI tests and manually triggered website deployment | No |
 | [implementation-guide.md](implementation-guide.md) | This documentation | No |
 
 The [CNAME](../CNAME) file preserves the `apnahatiya.in` custom domain and must
@@ -382,23 +383,42 @@ Recommended branch workflow:
    `pages` and `assets` directories, and the two legacy redirect files as
    applicable. Keep the directory paths intact and preserve `CNAME` and filename
    capitalization. `package.json` is used for development tests.
-4. Push the feature branch and open a pull request targeting `main`. Review its
-   complete diff and required checks; merge only when ready.
-5. Wait for the GitHub Pages deployment in **Actions** to finish successfully.
-6. Deploy updated Apps Script source separately as described in section 6.
-7. Hard-refresh and test the public URLs below.
+4. Push the feature branch and open a pull request targeting `main`. The **Test**
+   workflow runs `npm test` for pull requests. Review the full diff and required
+   checks; merge only when ready.
+5. Deploy and authorize compatible Apps Script versions separately as described
+   in section 6. Confirm both project owners can access the required folders.
+6. Manually run **Actions > Deploy website > Run workflow**, select `main`, and
+   check the confirmation box only when the Apps Script versions are compatible
+   and the website is approved for production. The workflow tests again, builds
+   a website-only artifact and deploys it to the `github-pages` environment.
+7. Wait for the deployment to finish successfully, then hard-refresh and test the
+   public URLs below.
 
 This local workspace is linked to `origin` and has a
 `feature/delivery-partner-registration` branch based on `origin/main`.
 Fetching a branch does not update a deployed Apps Script web app.
 
-Preserve the currently working Pages configuration. If it uses branch
-deployment, confirm it points to `main` and `/ (root)`. Do not change working DNS
-records merely to publish these additional files.
+Before using this workflow, an authorized repository owner must set **Settings >
+Pages > Build and deployment > Source** to **GitHub Actions**. The workflow must
+first exist on the default branch. Configure required reviewers on the
+`github-pages` environment if a separate approval is desired and the repository
+plan supports it. The confirmation checkbox is an operator attestation, not an
+automatic check of Apps Script versions or Drive access.
+
+If Pages is still configured to deploy from a branch, merging to that branch
+may publish the site independently of this manual workflow. Check and change
+the Pages source before relying on manual release control; do not change DNS.
 
 A feature branch does not automatically receive a GitHub Pages preview URL.
 Also, deploying Apps Script changes the live backend immediately, independently
 of the GitHub branch or pull request. Coordinate backend and frontend contracts.
+GitHub Actions cannot prompt for Google sign-in mid-run, and these workflows do
+not deploy Apps Script or store Google credentials. Google login and Apps Script
+authorization are required in the browser when the owner performs section 6.
+GitHub login and repository permissions are needed to push, configure Pages,
+open or merge the pull request, and run the website release. Never put tokens or
+Google credentials in the repository or chat.
 
 Public pages:
 

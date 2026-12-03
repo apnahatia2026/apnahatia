@@ -1,0 +1,59 @@
+name: Deploy website
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Compatible Apps Script versions are deployed and I approve publishing the website'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-deployment
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require main and release confirmation
+        if: ${{ github.ref != 'refs/heads/main' || !inputs.confirm }}
+        run: |
+          echo "Run this workflow from main and confirm the production release."
+          exit 1
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run tests
+        run: npm test
+      - name: Prepare website files
+        run: |
+          mkdir -p "$RUNNER_TEMP/website"
+          cp index.html CustomerSurvey.html PartnerRegistration.html CNAME "$RUNNER_TEMP/website/"
+          cp -R assets pages "$RUNNER_TEMP/website/"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/website
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
