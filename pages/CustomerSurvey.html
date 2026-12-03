@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apna Hatiya ग्राहक सर्वे: अपने गाँव में राशन, सब्जियों और दवाइयों की होम डिलीवरी के लिए अपनी जरूरत बताएं।" />
+  <title>ग्राहक सर्वे | Apna Hatiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/customer-survey.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <button type="button" class="menu-icon" aria-label="About Apna Hatiya" onclick="document.getElementById('aboutModal').showModal()">☰</button>
+          <div class="app-logo"><img src="../assets/images/app-logo.png" alt="Apna Hatiya Logo" /></div>
+          <div class="brand-info">
+            <h1>Apna Hatiya</h1>
+            <div class="sub" data-i18n="tagline">गाँव का बाजार, अब आपके द्वार!</div>
+          </div>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+      <a href="../index.html#customer-offer" class="search-bar">
+        <span aria-hidden="true">🔍</span>
+        <span data-i18n="searchPlaceholder">राशन, ताजी सब्जी या दवाई खोजें...</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="form-subheader" aria-labelledby="survey-title">
+        <button type="button" class="back-button" aria-label="पिछले पृष्ठ पर जाएँ" onclick="goBack()">←</button>
+        <div class="form-title">
+          <h2 id="survey-title" data-i18n="pageTitle">ग्राहक सर्वे</h2>
+          <p data-i18n="pageSubtitle">Apna Hatiya होम डिलीवरी</p>
+        </div>
+        <span class="step-badge" data-i18n="stepBadge">स्टेप 1/1</span>
+      </section>
+
+      <section class="survey-card" aria-labelledby="survey-title">
+        <p class="form-intro" data-i18n="formIntro">अपने गाँव में होम डिलीवरी के लिए अपनी जरूरत बताएं। यह सर्वे है, ऑर्डर की पुष्टि नहीं।</p>
+        <form id="customer-survey-form">
+          <fieldset id="survey-fields" class="survey-fields">
+            <div class="form-field">
+              <label for="customer-name" data-i18n="nameLabel">ग्राहक का नाम</label>
+              <input id="customer-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="अपना पूरा नाम दर्ज करें" data-placeholder="namePlaceholder" required />
+            </div>
+            <div class="form-field">
+              <label for="customer-mobile" data-i18n="mobileLabel">व्हाट्सएप मोबाइल नंबर</label>
+              <input id="customer-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10 अंकों का नंबर दर्ज करें" data-placeholder="mobilePlaceholder" required />
+            </div>
+            <div class="form-field">
+              <label for="customer-area" data-i18n="areaLabel">गाँव / क्षेत्र का नाम</label>
+              <input id="customer-area" name="area" type="text" autocomplete="address-level3" maxlength="200" placeholder="अपने गाँव या क्षेत्र का नाम दर्ज करें" data-placeholder="areaPlaceholder" required />
+            </div>
+            <fieldset class="product-field" aria-describedby="products-hint">
+              <legend data-i18n="productsLabel">आपको किस सामान की जरूरत है?</legend>
+              <p id="products-hint" class="field-hint" data-i18n="productsHint">कम से कम एक विकल्प चुनें। एक से अधिक भी चुन सकते हैं।</p>
+              <label class="product-option"><input id="product-ration" type="checkbox" name="products" value="ration" /><span data-i18n="ration">राशन / किराना</span></label>
+              <label class="product-option"><input type="checkbox" name="products" value="produce" /><span data-i18n="produce">सब्जियां / फल</span></label>
+              <label class="product-option"><input type="checkbox" name="products" value="medicines" /><span data-i18n="medicines">दवाइयां</span></label>
+            </fieldset>
+          </fieldset>
+          <p class="privacy-note" data-i18n="privacyNote">सबमिट करने पर आपका नाम, मोबाइल, क्षेत्र और जरूरतों का विवरण सेवा की योजना और संपर्क के लिए Google Drive में PDF के रूप में सुरक्षित होगा।</p>
+          <button id="submit-button" class="submit-button" type="submit">
+            <svg class="submit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submit-label">सर्वे सबमिट करें</span>
+          </button>
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-brand">Apna Hatiya (apnahatiya.in)</div>
+      <div class="footer-addr" data-i18n="footerAddr">📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211</div>
+      <div class="footer-nav">
+        <button type="button" onclick="document.getElementById('aboutModal').showModal()" data-i18n="navAbout">हमारे बारे में (About)</button>
+        <span>|</span>
+        <button type="button" onclick="document.getElementById('privacyModal').showModal()">Privacy Policy</button>
+        <span>|</span>
+        <button type="button" onclick="document.getElementById('termsModal').showModal()">Terms &amp; Conditions</button>
+      </div>
+      <div class="copyright-line" data-i18n="copyrightText">© 2026 Apna Hatiya. All Rights Reserved. • शंभूगंज, बांका</div>
+    </footer>
+  </div>
+
+  <dialog id="aboutModal" aria-labelledby="about-title">
+    <div class="modal-top"><h3 id="about-title">हमारे बारे में (About Apna Hatiya)</h3><button type="button" class="modal-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div>
+    <p>Apna Hatiya शंभूगंज (बांका, बिहार) की एक स्थानीय ग्रामीण ई-कॉमर्स और होम डिलीवरी पहल है।</p>
+    <p>संपर्क: contact@apnahatiya.in</p>
+  </dialog>
+  <dialog id="privacyModal" aria-labelledby="privacy-title">
+    <div class="modal-top"><h3 id="privacy-title">गोपनीयता नीति (Privacy Policy)</h3><button type="button" class="modal-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div>
+    <p data-i18n="privacyNote">सबमिट करने पर आपका नाम, मोबाइल, क्षेत्र और जरूरतों का विवरण सेवा की योजना और संपर्क के लिए Google Drive में PDF के रूप में सुरक्षित होगा।</p>
+    <p>हम आपकी जानकारी नहीं बेचते हैं। डेटा हटाने के लिए contact@apnahatiya.in पर संपर्क करें।</p>
+  </dialog>
+  <dialog id="termsModal" aria-labelledby="terms-title">
+    <div class="modal-top"><h3 id="terms-title">नियम व शर्तें (Terms &amp; Conditions)</h3><button type="button" class="modal-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div>
+    <p data-i18n="formIntro">अपने गाँव में होम डिलीवरी के लिए अपनी जरूरत बताएं। यह सर्वे है, ऑर्डर की पुष्टि नहीं।</p>
+    <p data-i18n="offerTerms">₹100 कूपन न्यूनतम ₹499 के पहले ऑर्डर पर मान्य है।</p>
+  </dialog>
+
+  <script src="../assets/js/customer-survey.js" defer></script>
+</body>
+</html>
