@@ -1,0 +1,642 @@
+:root {
+      --fk-blue: #2874f0;
+      --fk-yellow: #ffe500;
+      --fk-orange: #fb641b;
+      --navy-footer: #14223b;
+      --wa-green: #25d366;
+      --app-bg: #f1f3f6;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background: #dce1e7;
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--app-bg);
+      min-height: 100vh;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      padding-bottom: 95px;
+    }
+
+    /* 1. Royal Blue Header */
+    .app-header {
+      background: var(--fk-blue);
+      color: #ffffff;
+      padding: 12px 14px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .app-logo {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .app-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-info h1 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-info .sub {
+      font-size: 11.5px;
+      color: var(--fk-yellow);
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--fk-yellow);
+      color: #111827;
+    }
+
+    .search-bar {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #64748b;
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      text-decoration: none;
+    }
+
+    /* 2. Bright Yellow Location Strip */
+    .yellow-location-bar {
+      background: var(--fk-yellow);
+      color: #111827;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eab308;
+    }
+
+    .active-pill {
+      background: #ffffff;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+    }
+
+    /* 3. White 4-Column Category Strip */
+    .cat-strip {
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 16px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .cat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .cat-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .bg-amber { background: #fef3c7; }
+    .bg-green { background: #dcfce7; }
+    .bg-red   { background: #fee2e2; }
+    .bg-teal  { background: #ccfbf1; }
+
+    .cat-box span {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* 4. Launch Hub and Network Expansion */
+    .logistics-card {
+      margin: 12px 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #102a68 0%, #163782 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 41, 100, 0.25);
+      border: 1px solid #1e40af;
+    }
+
+    .map-canvas {
+      padding: 18px 16px 14px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      text-align: center;
+    }
+
+    .hub-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--fk-yellow);
+      margin-bottom: 6px;
+    }
+
+    .route-visual {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+    }
+
+    .route-line-left {
+      flex: 1;
+      height: 3px;
+      border-top: 3px dashed #fb641b;
+      margin: 0 6px;
+    }
+
+    .route-line-right {
+      flex: 1;
+      height: 3px;
+      border-top: 3px dashed #22c55e;
+      margin: 0 6px;
+    }
+
+    .node-small {
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .node-hub {
+      width: 22px;
+      height: 22px;
+      background: var(--fk-yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(255, 229, 0, 0.28);
+      animation: pulse-hub 1.8s infinite;
+    }
+
+    @keyframes pulse-hub {
+      0% { box-shadow: 0 0 0 0 rgba(255, 229, 0, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 229, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 229, 0, 0); }
+    }
+
+    .route-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .covered-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #86efac;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .expansion-info {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      text-align: left;
+    }
+
+    .expansion-info h2 {
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .expansion-info p {
+      color: #e2e8f0;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .expansion-info .expansion-note {
+      margin-top: 6px;
+      color: #bfdbfe;
+      font-size: 11px;
+    }
+
+    .logistics-footer {
+      background: rgba(9, 23, 58, 0.75);
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .status-smooth {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    /* 5. Standard App Cards */
+    .app-card {
+      background: #ffffff;
+      margin: 12px 10px;
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.08);
+      border: 1px solid #d7e6ff;
+    }
+
+    .deal-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .deal-badge {
+      background: #e8f0ff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .limited-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .app-card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .app-card p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .partner-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #d7e6ff;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.1);
+    }
+
+    .partner-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .partner-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--fk-blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .partner-promise {
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .partner-card h2 {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 17px;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .partner-card h2 svg {
+      flex: 0 0 18px;
+      margin-top: 3px;
+      color: var(--fk-blue);
+    }
+
+    .partner-card p {
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .btn.partner-cta {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid #1d4ed8;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      box-shadow: none;
+    }
+
+    .partner-cta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .partner-cta-label svg {
+      flex: 0 0 16px;
+    }
+
+    .partner-cta-arrow {
+      flex: 0 0 18px;
+    }
+
+    .btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 3px;
+    }
+
+    .btn small {
+      font-size: 11.5px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: #b8d3ff;
+    }
+
+    .btn-fk-blue {
+      background: var(--fk-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(40, 116, 240, 0.25);
+    }
+
+    .terms-mini {
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    .support-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .email-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .email-link {
+      color: var(--fk-blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .app-footer {
+      background: var(--navy-footer);
+      color: #cbd5e1;
+      padding: 20px 16px 16px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .footer-addr {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .footer-nav {
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-nav button {
+      background: none;
+      border: none;
+      color: var(--fk-yellow);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .copyright-line {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Policy Modals */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 10px;
+      padding: 18px;
+      max-height: 80vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-top h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fk-blue);
+    }
+
+    .modal-x {
+      background: #f1f3f6;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 10px;
+    }

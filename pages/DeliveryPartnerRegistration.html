@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apna Hatiya EV डिलीवरी पार्टनर के रूप में अपनी रुचि दर्ज करें।" />
+  <title>डिलीवरी पार्टनर रजिस्ट्रेशन | Apna Hatiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/partner-registration.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <div class="app-logo"><img src="../assets/images/app-logo.png" alt="Apna Hatiya Logo" /></div>
+          <div class="brand-info">
+            <h1>Apna Hatiya</h1>
+            <div class="sub" data-i18n="tagline">गाँव का बाजार, अब आपके द्वार!</div>
+          </div>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="form-subheader" aria-labelledby="registration-title">
+        <button type="button" class="back-button" aria-label="पिछले पृष्ठ पर जाएँ" data-i18n-aria-label="backLabel" onclick="goBack()">←</button>
+        <div class="form-title">
+          <h2 id="registration-title" data-i18n="pageTitle">डिलीवरी पार्टनर रजिस्ट्रेशन</h2>
+          <p data-i18n="pageSubtitle">Apna Hatiya डिलीवरी नेटवर्क</p>
+        </div>
+        <span class="step-badge" data-i18n="stepBadge">स्टेप 1/1</span>
+      </section>
+      <section class="registration-card">
+        <p class="form-intro" data-i18n="intro">अपनी रुचि दर्ज करें। हमारी टीम जल्द ही आपको कॉल करेगी।</p>
+        <form id="delivery-form">
+          <fieldset id="delivery-fields" style="border:0; padding:0; margin:0; min-width:0">
+            <div class="form-field">
+              <label for="delivery-name" data-i18n="nameLabel">पूरा नाम</label>
+              <input id="delivery-name" type="text" autocomplete="name" maxlength="120" required />
+            </div>
+            <div class="form-field">
+              <label for="delivery-mobile" data-i18n="mobileLabel">सक्रिय WhatsApp मोबाइल नंबर</label>
+              <input id="delivery-mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" minlength="10" maxlength="10" required />
+            </div>
+            <div class="form-field">
+              <label for="delivery-area" data-i18n="areaLabel">शहर / गाँव / सेवा क्षेत्र</label>
+              <input id="delivery-area" type="text" autocomplete="address-level3" maxlength="200" required />
+            </div>
+            <div class="form-field">
+              <label for="vehicle-type" data-i18n="vehicleLabel">डिलीवरी प्रकार</label>
+              <select id="vehicle-type" required>
+                <option value="toto" data-i18n="toto">EV टोटो — निर्धारित सुबह / शाम डिलीवरी</option>
+                <option value="scooter" data-i18n="scooter">EV स्कूटर — त्वरित डिलीवरी</option>
+              </select>
+            </div>
+            <div class="form-field" id="toto-availability-field">
+              <label for="toto-availability" data-i18n="availabilityLabel">आप कब काम कर सकते हैं?</label>
+              <select id="toto-availability" required>
+                <option value="morning" data-i18n="morning">सुबह</option>
+                <option value="evening" data-i18n="evening">शाम</option>
+                <option value="both" data-i18n="both">सुबह और शाम</option>
+              </select>
+            </div>
+            <div class="form-field" id="scooter-availability-field" hidden>
+              <label for="scooter-availability" data-i18n="availabilityLabel">आप कब काम कर सकते हैं?</label>
+              <select id="scooter-availability" disabled required>
+                <option value="fullTime" data-i18n="fullTime">पूरा दिन</option>
+                <option value="partTime" data-i18n="partTime">कुछ घंटे</option>
+                <option value="weekends" data-i18n="weekends">शनिवार / रविवार</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="vehicle-status" data-i18n="statusLabel">EV वाहन की स्थिति</label>
+              <select id="vehicle-status" required>
+                <option value="own" data-i18n="own">अपना EV है</option>
+                <option value="purchase" data-i18n="purchase">EV खरीदने की योजना है</option>
+                <option value="assistance" data-i18n="assistance">किराए / खरीद की जानकारी चाहिए</option>
+              </select>
+            </div>
+            <div class="form-field" id="vehicle-number-field">
+              <label for="vehicle-number" data-i18n="vehicleNumberLabel">EV टोटो वाहन नंबर (वैकल्पिक)</label>
+              <input id="vehicle-number" type="text" maxlength="40" />
+            </div>
+            <div class="form-field">
+              <label for="schedule-details" data-i18n="scheduleLabel">पसंदीदा दिन / समय (वैकल्पिक)</label>
+              <input id="schedule-details" type="text" maxlength="200" />
+            </div>
+            <div class="declaration-field">
+              <input id="whatsapp-confirmed" type="checkbox" required />
+              <label for="whatsapp-confirmed" data-i18n="whatsappLabel">मैं पुष्टि करता / करती हूँ कि यह नंबर WhatsApp पर सक्रिय है और टीम संपर्क कर सकती है।</label>
+            </div>
+          </fieldset>
+          <p class="form-intro" data-i18n="privacy">आपकी जानकारी आवेदन की समीक्षा और संपर्क के लिए Google Drive में PDF के रूप में रखी जाएगी। OTP या दस्तावेज़ की जरूरत नहीं है।</p>
+          <button id="submit-button" class="submit-button" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submit-label" data-i18n="submitButton">रुचि दर्ज करें</span>
+          </button>
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="app-footer">
+      <div class="footer-brand">Apna Hatiya (apnahatiya.in)</div>
+      <div class="footer-addr" data-i18n="footerAddr">📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211</div>
+      <div class="email-row"><a href="mailto:contact@apnahatiya.in">contact@apnahatiya.in</a></div>
+    </footer>
+  </div>
+  <script src="../assets/js/delivery-partner-registration.js" defer></script>
+</body>
+</html>

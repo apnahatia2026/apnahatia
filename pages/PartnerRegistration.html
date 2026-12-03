@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apna Hatiya के आपूर्ति नेटवर्क से जुड़ने के लिए पार्टनर रजिस्ट्रेशन करें।" />
+  <title>नया पार्टनर रजिस्ट्रेशन | Apna Hatiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/partner-registration.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <span class="menu-icon" onclick="openModal('aboutModal')">☰</span>
+          <div class="app-logo">
+            <img src="../assets/images/app-logo.png" alt="Apna Hatiya Logo" />
+          </div>
+          <div class="brand-info">
+            <h1>Apna Hatiya</h1>
+            <div class="sub" data-i18n="tagline">गाँव का बाजार, अब आपके द्वार!</div>
+          </div>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <a href="../index.html#customer-offer" class="search-bar">
+        <span>🔍</span>
+        <span data-i18n="searchPlaceholder">राशन, ताजी सब्जी या दवाई खोजें...</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="form-subheader" aria-labelledby="registration-title">
+        <button type="button" class="back-button" aria-label="पिछले पृष्ठ पर जाएँ" data-i18n-aria-label="backAriaLabel" onclick="goBack()">←</button>
+        <div class="form-title">
+          <h2 id="registration-title" data-i18n="pageTitle">नया पार्टनर रजिस्ट्रेशन</h2>
+          <p data-i18n="pageSubtitle">Apna Hatiya आपूर्ति नेटवर्क</p>
+        </div>
+        <span class="step-badge" data-i18n="stepBadge">स्टेप 1/1</span>
+      </section>
+
+      <section class="registration-card">
+        <p class="form-intro" data-i18n="formIntro">अपना विवरण भरें। हमारी टीम जल्द ही आपसे संपर्क करेगी।</p>
+        <form id="partner-registration-form">
+          <div class="form-field">
+            <label for="partner-name" data-i18n="nameLabel">दुकानदार / संचालक का नाम</label>
+            <input id="partner-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="अपना पूरा नाम दर्ज करें" data-i18n-placeholder="namePlaceholder" required />
+          </div>
+
+          <div class="form-field">
+            <label for="partner-mobile" data-i18n="mobileLabel">व्हाट्सएप मोबाइल नंबर</label>
+            <input id="partner-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10 अंकों का नंबर दर्ज करें" data-i18n-placeholder="mobilePlaceholder" required />
+          </div>
+
+          <div class="form-field">
+            <label for="business-type" data-i18n="businessLabel">दुकान या गोदाम का प्रकार</label>
+            <select id="business-type" name="businessType" required>
+              <option value="grocery" data-i18n="businessGrocery">किराना / राशन दुकान</option>
+              <option value="produce" data-i18n="businessProduce">सब्जी / फल दुकान</option>
+              <option value="medical" data-i18n="businessMedical">मेडिकल स्टोर</option>
+              <option value="wholesale" data-i18n="businessWholesale">थोक विक्रेता</option>
+              <option value="warehouse" data-i18n="businessWarehouse">गोदाम / मिनी-वेयरहाउस</option>
+              <option value="other" data-i18n="businessOther">अन्य</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="operation-area" data-i18n="areaLabel">संचालन का मुख्य क्षेत्र / ब्लॉक</label>
+            <select id="operation-area" name="area" required>
+              <option value="shambhuganj-market" data-i18n="areaMarket">शंभूगंज बाजार</option>
+              <option value="asarganj" data-i18n="areaAsarganj">असरगंज</option>
+              <option value="tarapur" data-i18n="areaTarapur">तारापुर</option>
+              <option value="amarpur" data-i18n="areaAmarpur">अमरपुर</option>
+              <option value="sultanganj" data-i18n="areaSultanganj">सुल्तानगंज</option>
+              <option value="khesar" data-i18n="areaKhesar">खेसर</option>
+              <option value="banka" data-i18n="areaBanka">बांका</option>
+            </select>
+          </div>
+
+          <div class="declaration-field">
+            <input id="declaration" name="declaration" type="checkbox" required />
+            <label for="declaration" data-i18n="declarationLabel">मैं प्रमाणित करता हूँ कि मेरे पास वैध व्यावसायिक स्थान / गोदाम उपलब्ध है और विवरण सही है।</label>
+          </div>
+
+          <button id="submit-button" class="submit-button" type="submit">
+            <svg class="submit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-i18n="submitButton">आवेदन पत्र सबमिट करें</span>
+          </button>
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-brand">Apna Hatiya (apnahatiya.in)</div>
+      <div class="footer-addr" data-i18n="footerAddr">📍 मुख्य बाजार, शंभूगंज, जिला बांका, बिहार - 813211</div>
+      <div class="footer-nav">
+        <button type="button" onclick="openModal('aboutModal')" data-i18n="navAbout">हमारे बारे में (About)</button>
+        <span>|</span>
+        <button type="button" onclick="openModal('privacyModal')">Privacy Policy</button>
+        <span>|</span>
+        <button type="button" onclick="openModal('termsModal')">Terms &amp; Conditions</button>
+      </div>
+      <div class="copyright-line" data-i18n="copyrightText">© 2026 Apna Hatiya. All Rights Reserved. • शंभूगंज, बांका</div>
+    </footer>
+  </div>
+
+  <div id="aboutModal" class="modal-bg" onclick="bgClose(event, 'aboutModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>हमारे बारे में (About Apna Hatiya)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('aboutModal')">✕</button>
+      </div>
+      <p><strong>Apna Hatiya</strong> शंभूगंज (बांका, बिहार) की एक स्थानीय ग्रामीण ई-कॉमर्स और होम डिलीवरी पहल है।</p>
+      <p>हमारा उद्देश्य शंभूगंज बाजार के 10 km के दायरे में रहने वाले परिवारों को घर बैठे उचित बाजार मूल्य पर किराना, ताजी सब्जियां और जरूरी दवाइयां उपलब्ध कराना है।</p>
+      <p><strong>संपर्क:</strong> contact@apnahatiya.in</p>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-bg" onclick="bgClose(event, 'privacyModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>गोपनीयता नीति (Privacy Policy)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('privacyModal')">✕</button>
+      </div>
+      <p><strong>1. डेटा संग्रह:</strong> ग्राहक सर्वे का नाम, मोबाइल, क्षेत्र और जरूरतों का विवरण सेवा की योजना और संपर्क के लिए उपयोग होता है। सप्लाई और डिलीवरी पार्टनर आवेदन का विवरण समीक्षा और संपर्क के लिए उपयोग होता है। उनकी PDF प्रतियां Google Drive में संग्रहीत होती हैं।</p>
+      <p><strong>2. सुरक्षा:</strong> हम आपकी जानकारी किसी भी तीसरी पार्टी को नहीं बेचते हैं। डेटा हटाने के लिए <strong>contact@apnahatiya.in</strong> पर संपर्क करें।</p>
+    </div>
+  </div>
+
+  <div id="termsModal" class="modal-bg" onclick="bgClose(event, 'termsModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>नियम व शर्तें (Terms &amp; Conditions)</h3>
+        <button type="button" class="modal-x" onclick="closeModal('termsModal')">✕</button>
+      </div>
+      <p><strong>1. सेवा क्षेत्र:</strong> प्रारंभिक चरण में डिलीवरी शंभूगंज बाजार के 10 km क्षेत्र के अंतर्गत आने वाले गांवों में उपलब्ध होगी।</p>
+      <p><strong>2. ₹100 छूट ऑफर:</strong> न्यूनतम ₹499 के पहले ऑर्डर पर लागू।</p>
+    </div>
+  </div>
+
+  <script src="../assets/js/partner-registration.js" defer></script>
+</body>
+</html>
